@@ -4,12 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aoraki Creations | Custom Websites for Small Business</title>
-  <meta name="description" content="Aoraki Creations designs and builds fast, clean custom websites for small businesses across the US. Built to load quick, look sharp on a phone, and turn visitors into customers." />
+  <meta name="description" content="Aoraki Creations designs and builds fast, clean custom websites for small businesses across the US. Ohio based, flat prices, and built to load quick, look sharp on a phone, and turn visitors into customers." />
+  <meta name="theme-color" content="#04060e" />
+  <link rel="canonical" href="https://aorakicreations.com/" />
 
   <!-- Social share preview -->
   <meta property="og:title" content="Aoraki Creations | Custom Websites for Small Business" />
   <meta property="og:description" content="Fast, clean custom websites for small businesses across the US. Built to bring you customers." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aorakicreations.com/" />
+  <meta property="og:image" content="https://aorakicreations.com/assets/aoraki-logo.png" />
 
   <link rel="icon" href="assets/favicon.png" type="image/png" />
 
@@ -21,6 +25,7 @@
   <link rel="stylesheet" href="styles/main.css" />
 </head>
 <body>
+  <a class="skip" href="#services">Skip to content</a>
 
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
@@ -64,7 +69,7 @@
       <div class="hero__scrim" aria-hidden="true"></div>
 
       <div class="hero__content">
-        <p class="eyebrow reveal">Web design &amp; marketing · Built in the USA</p>
+        <p class="eyebrow reveal"><span class="eyebrow__dot" aria-hidden="true"></span>Web design &amp; marketing · Built in Ohio</p>
         <h1 class="hero__title reveal">
           <span>WEBSITES</span>
           <span>BUILT TO SELL</span>
@@ -75,36 +80,38 @@
         </p>
         <div class="hero__actions reveal">
           <a href="#start" class="btn btn--solid">Start your project <span class="arrow">&rarr;</span></a>
+          <a href="#pricing" class="btn btn--ghost">See pricing</a>
         </div>
+        <ul class="hero__facts reveal" aria-label="At a glance">
+          <li><strong>From $600</strong><span>Flat price, agreed up front</span></li>
+          <li><strong>1 to 3 weeks</strong><span>From go-ahead to live</span></li>
+          <li><strong>Email first</strong><span>Reply on your own schedule</span></li>
+        </ul>
       </div>
 
       <a href="#proof" class="hero__scroll" aria-label="Scroll down"><span></span></a>
     </section>
 
-    <!-- ============ TRUST / FOX FEATURE ============ -->
-    <section class="foxfeat" id="proof" aria-label="What you get">
-      <div class="foxfeat__frame" aria-hidden="true">
-        <!-- muted + playsinline + webkit-playsinline = allowed to autoplay on iOS.
-             MP4 (H.264) listed first so iOS grabs a guaranteed-supported format
-             immediately instead of fetching and discarding the WebM. -->
-        <video class="foxfeat__video" id="foxVideo" muted playsinline webkit-playsinline preload="auto" fetchpriority="high"
-               poster="assets/fox/fox-point-poster.jpg">
-          <source src="assets/fox/fox-point.mp4" type="video/mp4" />
-          <source src="assets/fox/fox-point.webm" type="video/webm" />
-        </video>
-        <div class="foxfeat__scrim"></div>
-      </div>
-      <div class="foxfeat__overlay">
-        <div class="foxfeat__panel">
-          <p class="eyebrow foxfeat__eyebrow foxcue" data-fox-cue="1.2">What you get</p>
-          <ul class="foxfeat__items">
-            <li class="foxfeat__item foxcue" data-fox-cue="2.0"><strong>Built from scratch</strong><span>No drag-and-drop templates</span></li>
-            <li class="foxfeat__item foxcue" data-fox-cue="2.6"><strong>Mobile-first</strong><span>Sharp on every screen</span></li>
-            <li class="foxfeat__item foxcue" data-fox-cue="3.2"><strong>Fast to load</strong><span>Speed people actually feel</span></li>
-            <li class="foxfeat__item foxcue" data-fox-cue="3.8"><strong>You deal with us</strong><span>No agency markup</span></li>
-          </ul>
-        </div>
-      </div>
+    <!-- ============ WHAT YOU GET ============ -->
+    <section class="perks" id="proof" aria-label="What you get">
+      <ul class="perks__list">
+        <li class="perk reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16l4-10 4 10M8 12h4M17 6v10"/></svg>
+          <strong>Built from scratch</strong><span>No drag-and-drop templates</span>
+        </li>
+        <li class="perk reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>
+          <strong>Mobile-first</strong><span>Sharp on every screen</span>
+        </li>
+        <li class="perk reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+          <strong>Fast to load</strong><span>Speed people actually feel</span>
+        </li>
+        <li class="perk reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+          <strong>You deal with us</strong><span>No agency markup, no middlemen</span>
+        </li>
+      </ul>
     </section>
 
     <!-- ============ BIG STATEMENT ============ -->
@@ -157,8 +164,8 @@
         <li class="step reveal">
           <span class="step__num">01</span>
           <div class="step__body">
-            <h3>Quick call</h3>
-            <p>We talk for 20 minutes about your business and what you need. No pressure and no jargon.</p>
+            <h3>Tell us what you need</h3>
+            <p>Send us a short note about your business, your goals, and any sites you like. We work mostly over email, so you can answer on your own time and everything stays in writing.</p>
           </div>
         </li>
         <li class="step reveal">
@@ -179,7 +186,7 @@
           <span class="step__num">04</span>
           <div class="step__body">
             <h3>Launch</h3>
-            <p>Your site goes live. We walk you through it, and we're around when you need a change.</p>
+            <p>Your site goes live. We send you a simple guide to everything, and we're one email away when you need a change.</p>
           </div>
         </li>
       </ol>
@@ -222,7 +229,7 @@
 
         <article class="price reveal">
           <h3>Custom &amp; stores</h3>
-          <div class="price__amt">Let's talk</div>
+          <div class="price__amt">Custom quote</div>
           <ul>
             <li>Online stores &amp; checkout</li>
             <li>Booking &amp; scheduling</li>
@@ -244,7 +251,7 @@
         <div class="ads__text">
           <p class="eyebrow">Also available</p>
           <h2 class="section__title">Need traffic, not just a website?</h2>
-          <p>Once your site is live, we can run the ads that fill it: Google and Meta campaigns aimed at real calls, bookings, and sales. It's a smaller part of what we do, so we keep it simple: tell us your goal on a call and we'll put a plan together.</p>
+          <p>Once your site is live, we can run the ads that fill it: Google and Meta campaigns aimed at real calls, bookings, and sales. It's a smaller part of what we do, so we keep it simple: email us your goal and budget and we'll send back a plan.</p>
           <a href="#start" class="btn btn--ghost">Ask about marketing <span class="arrow">&rarr;</span></a>
         </div>
         <div class="ads__mark" aria-hidden="true">
@@ -259,21 +266,12 @@
         <div class="about__text reveal">
           <p class="eyebrow">About</p>
           <h2 class="section__title">You work directly with us, not an agency</h2>
-          <p>Aoraki Creations is a two-person team: Evan and Gavin. You work directly with us: no markup, no account managers, no runaround. We tell you exactly what we'll deliver, keep you in the loop, and never hand over anything that isn't finished and working.</p>
-          <div class="team">
-            <div class="team__member">
-              <h3>Evan</h3>
-              <p>Engineering student at Ohio State and an Ironman triathlete who qualified for the 70.3 World Championships. He brings that same daily discipline to every build.</p>
-            </div>
-            <div class="team__member">
-              <h3>Gavin</h3>
-              <p>Engineering student at Ohio Northern University. Hardworking, dependable, and service-oriented, focused on delivering work that's done right.</p>
-            </div>
-          </div>
+          <p>Aoraki Creations is based in Ohio and run by a small team of driven engineering students. We build websites the way we'd build anything else: carefully, tested, and measured against whether it actually works.</p>
+          <p>You deal with us directly. No markup, no account managers, no runaround. We tell you exactly what we'll deliver, keep you updated by email, and never hand over anything that isn't finished and working.</p>
           <a href="#start" class="btn btn--solid">Let's build yours <span class="arrow">&rarr;</span></a>
         </div>
         <div class="about__stats reveal">
-          <div class="stat"><strong>USA</strong><span>Based and building in the United States</span></div>
+          <div class="stat"><strong>Ohio</strong><span>Based here, building for businesses across the US</span></div>
           <div class="stat"><strong>Direct</strong><span>You work with the founders start to finish</span></div>
           <div class="stat"><strong>Flat rate</strong><span>Price agreed before any work starts</span></div>
           <div class="stat"><strong>Done = done</strong><span>Nothing handed over half-built</span></div>
@@ -287,7 +285,7 @@
         <div class="start__head reveal">
           <p class="eyebrow">Start a project</p>
           <h2 class="section__title">Tell us about your business</h2>
-          <p class="section__lead">Fill this out and we'll get back to you within one business day with next steps. No cost, no commitment.</p>
+          <p class="section__lead">Tell us what you need and we'll email you back within one business day with ideas, a price, and next steps. No calls required, no cost, no commitment.</p>
         </div>
 
         <form class="form reveal" id="projectForm" novalidate>
@@ -349,7 +347,7 @@
     </div>
     <div class="footer__base">
       <span>&copy; <span id="year">2026</span> Aoraki Creations</span>
-      <span>Custom websites for small business · Built in the USA</span>
+      <span>Custom websites for small business · Built in Ohio</span>
     </div>
   </footer>
 

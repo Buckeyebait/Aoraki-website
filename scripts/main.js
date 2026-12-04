@@ -65,116 +65,6 @@
     reveals.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------------- fox feature: full-bleed video, overlay synced to it ----------------
-     Replays from the start each time the section is scrolled into view (after
-     having finished). Each .foxcue element pops in when the video passes its
-     data-fox-cue timestamp, so the copy appears as the fox walks across the
-     frame. Every failure path ends in foxShowAll() — the info is never
-     allowed to stay hidden. We call play() directly rather than waiting on
-     readyState: mobile browsers (iOS especially) ignore preload="auto" and
-     only fetch the video once play() is called, so gating on buffering would
-     leave the fox frozen on its poster on phones. */
-  var foxVideo = document.getElementById('foxVideo');
-  var foxCues = document.querySelectorAll('.foxcue');
-  var foxRaf;
-
-  function foxShowAll() {
-    cancelAnimationFrame(foxRaf);
-    foxCues.forEach(function (el) { el.classList.add('is-shown'); });
-  }
-
-  if (foxCues.length && (!foxVideo || prefersReduced)) {
-    // reduced motion (or no video): poster already shows the pointing pose
-    foxShowAll();
-  } else if (foxVideo && foxCues.length) {
-    /* The copy is plain visible HTML by default. Only now that the reveal
-       machinery is actually running do we arm the CSS hidden state — so if
-       this script is blocked or fails to load, nothing is ever hidden. */
-    document.documentElement.classList.add('fox-js');
-
-    function foxReset() {
-      cancelAnimationFrame(foxRaf);
-      foxCues.forEach(function (el) { el.classList.remove('is-shown'); });
-    }
-
-    function foxTick() {
-      var t = foxVideo.currentTime;
-      var pending = 0;
-      foxCues.forEach(function (el) {
-        if (el.classList.contains('is-shown')) return;
-        if (t >= parseFloat(el.getAttribute('data-fox-cue'))) el.classList.add('is-shown');
-        else pending++;
-      });
-      if (!pending || foxVideo.ended) return; // job done — stop the loop
-      foxRaf = requestAnimationFrame(foxTick);
-    }
-
-    foxVideo.addEventListener('play', function () {
-      cancelAnimationFrame(foxRaf);
-      foxRaf = requestAnimationFrame(foxTick);
-    });
-    // capture phase because all-sources-failed errors fire at the <source> children —
-    // but a rejected first source (webm on Safari) also lands here, so only bail out
-    // when the whole element is actually dead
-    foxVideo.addEventListener('error', function (e) {
-      if (e.target === foxVideo || foxVideo.networkState === 3 /* NETWORK_NO_SOURCE */) foxShowAll();
-    }, true);
-
-    var foxActive = false;   // a run (play-through) is currently in progress
-    var foxTimeout;
-    function foxEndRun() {
-      foxActive = false;
-      foxShowAll();
-    }
-    foxVideo.addEventListener('ended', foxEndRun);
-
-    function foxPlayNow() {
-      var p = foxVideo.play();
-      if (p && p.catch) p.catch(foxEndRun); // autoplay blocked → just show everything
-    }
-
-    function foxStart() {
-      if (foxActive) return; // already mid-run — don't restart out from under it
-      foxActive = true;
-      foxReset();
-      clearTimeout(foxTimeout);
-      foxTimeout = setTimeout(foxEndRun, 8000); // belt and suspenders
-
-      // Only rewind when there is a decoded frame to land on and we're actually
-      // past the start (i.e. a replay). On the very first play the video is
-      // already at 0, and seeking an unbuffered element is what caused the
-      // one-frame flash on a fast scroll-in.
-      if (foxVideo.readyState >= 2 /* HAVE_CURRENT_DATA */ && foxVideo.currentTime > 0.1) {
-        try { foxVideo.currentTime = 0; } catch (e) {}
-      }
-
-      // play() itself kicks off loading on mobile — the poster stays up until
-      // the first frame is ready, so there's no gap.
-      foxPlayNow();
-    }
-
-    // if the browser pauses the video mid-run (tab switch etc), pick it back up
-    document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'visible' && foxActive && foxVideo.paused && !foxVideo.ended) {
-        foxPlayNow();
-      }
-    });
-
-    if ('IntersectionObserver' in window) {
-      var foxIO = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) foxStart();
-          // leaving view mid-run is left alone — foxActive stays true so it
-          // won't restart out from under itself if the user scrolls back in
-          // before it's finished; once it ends, the next scroll-in replays it.
-        });
-      }, { threshold: 0.35 });
-      foxIO.observe(foxVideo.closest('.foxfeat') || foxVideo);
-    } else {
-      foxStart();
-    }
-  }
-
   /* ---------------- footer year ---------------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -258,7 +148,7 @@
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        setStatus('That email address looks off — mind checking it?', 'err');
+        setStatus('That email address looks off. Mind checking it?', 'err');
         return;
       }
 
@@ -272,7 +162,7 @@
         }).then(function (res) {
           if (res.ok) {
             form.reset();
-            setStatus('Got it — we\'ll get back to you within one business day.', 'ok');
+            setStatus('Got it. We\'ll email you back within one business day.', 'ok');
           } else {
             setStatus('Something went wrong. Email us directly at ' + CONTACT_EMAIL + '.', 'err');
           }
@@ -285,17 +175,17 @@
       // Option B (default): open the visitor's email app, pre-filled.
       var business = (data.get('business') || '').toString().trim();
       var budget = (data.get('budget') || '').toString().trim();
-      var subject = 'New project inquiry — ' + name + (business ? ' (' + business + ')' : '');
+      var subject = 'New project inquiry: ' + name + (business ? ' (' + business + ')' : '');
       var body =
         'Name: ' + name + '\n' +
         'Email: ' + email + '\n' +
-        'Business: ' + (business || '—') + '\n' +
-        'Budget: ' + (budget || '—') + '\n\n' +
+        'Business: ' + (business || 'n/a') + '\n' +
+        'Budget: ' + (budget || 'n/a') + '\n\n' +
         'What they need:\n' + message + '\n';
       window.location.href = 'mailto:' + CONTACT_EMAIL +
         '?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(body);
-      setStatus('Opening your email app… if nothing happens, write us at ' + CONTACT_EMAIL + '.', 'ok');
+      setStatus('Opening your email app. If nothing happens, write us at ' + CONTACT_EMAIL + '.', 'ok');
     });
   }
 })();
