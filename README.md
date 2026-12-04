@@ -1,66 +1,42 @@
-# Aoraki Creations — website
+# Aoraki Creations website
 
-This is the marketing site for **Aoraki Creations**, a custom website (and ads) business for small businesses across the US.
+The marketing site for **Aoraki Creations**, custom websites (and ads) for small businesses across the US. Live at **https://aorakicreations.com**.
 
-It's a plain website — HTML, CSS, and a little JavaScript. Nothing to install, no server to run. Open `index.html` in any browser and it works.
+It's a plain website: HTML, CSS, and a little JavaScript. Nothing to install, no build step. Open `index.html` in any browser and it works.
 
 ---
 
-## See it on your computer
+## How it goes live
 
-Double-click **`index.html`**. It opens in your browser. That's it.
+GitHub Pages serves the `main` branch of this repo at the custom domain in `CNAME`. Push to `main` and the live site updates within a minute or two.
 
 ---
 
 ## Where leads go
 
-The whole site points leads to **aorakicreations@gmail.com** — the contact button, the form, and the footer all use it. Since that's a normal Gmail inbox, it works right away: messages land in that inbox with nothing to set up.
+Every contact point (the form, the buttons, the footer) goes to **aorakicreations@gmail.com**. The process is email-first: no calls required.
 
-Want to use a branded address later (like `hello@aorakicreations.com`)? Tell Claude "change the site email to ___" — it's a 30-second change in two files.
-
----
-
-## Put it online (free) — when you're ready
-
-This site is built and waiting in a **private** repo so you can look it over first. When you say go, Claude flips it public and turns on free hosting. Or do it yourself:
-
-1. On the repo at github.com → **Settings** → **Pages**.
-2. Under "Build and deployment", set **Source** to `Deploy from a branch`, branch `main`, folder `/ (root)`, Save.
-3. Wait ~1 minute. The site is live at `https://buckeyebait.github.io/Aoraki-website/`.
-
-To use your own domain (`aorakicreations.com`) instead, that's a setting on the same Pages screen — tell Claude and it'll walk you through it.
+To change the address, update it in two places: `index.html` and `CONTACT_EMAIL` in `scripts/main.js`.
 
 ---
 
-## Change the words, prices, or email
+## Get form messages straight to your inbox (optional)
 
-Everything you'd want to edit is in **`index.html`**. Search for the text you see on the page and change it. Common edits:
-
-- **Your email** — set to `aorakicreations@gmail.com` in two places (`index.html` and `scripts/main.js`). Change both.
-- **Prices** — in `index.html`, find the "PRICING" section.
-- **Services / copy** — same file, find the section by its heading.
-
-Easiest path: tell Claude what to change and it handles it.
-
----
-
-## Get form messages straight to your inbox (optional upgrade)
-
-The form already works — it opens the visitor's email app, pre-filled and addressed to you. No setup needed.
-
-To get submissions delivered to your inbox without the visitor's mail app opening:
+By default the form opens the visitor's email app, pre-filled and addressed to you. To receive submissions without that popup:
 
 1. Make a free form at [formspree.io](https://formspree.io). They give you a URL.
-2. In `scripts/main.js`, paste it into `FORM_ENDPOINT`.
-3. Re-publish.
+2. Paste it into `FORM_ENDPOINT` in `scripts/main.js`.
+3. Push to `main`.
 
 ---
 
-## Add real projects to the "Work" section
+## Common edits
 
-The Work section shows three real site screenshots, each in a little browser frame: one **live** build (Webster's Skyvision) and two **concept** designs (a hunting outfitter and a café). The images live in `assets/work/` (`websters.jpg`, `stonefork.jpg`, `wren.jpg`) and each card carries a "Live site" or "Concept" badge so visitors know which is which.
+All the words live in `index.html`. Search for the text you see on the page and change it.
 
-When you launch a real site, take a screenshot and tell Claude "add this to my Work section." It drops in the new image, sets the badge to "Live site," and writes the caption.
+- **Prices:** the "PRICING" section.
+- **Services / process / about copy:** find the section by its heading.
+- **Voice rule:** no em or en dashes in site copy.
 
 ---
 
@@ -68,10 +44,10 @@ When you launch a real site, take a screenshot and tell Claude "add this to my W
 
 | File | What it is |
 |---|---|
-| `index.html` | The whole page — all the words live here |
-| `styles/main.css` | Colors, fonts, layout, the dark look |
-| `scripts/main.js` | Menu, animations, hero particles, the contact form |
-| `assets/favicon.svg` | The little mountain icon in the browser tab |
-| `README.md` | This file |
-
-The Aoraki logo (mountain mark + AORAKI wordmark) is drawn as sharp vector code right inside `index.html`, so it stays crisp at any size and looks right on the dark background. No image file to manage.
+| `index.html` | The whole page; all the words live here |
+| `styles/main.css` | Colors, fonts, layout, the dark look (design tokens at the top in `:root`) |
+| `scripts/main.js` | Mobile menu, scroll reveals, hero starfield, contact form |
+| `assets/aoraki-logo.png` | The logo, used in the nav, footer, and ads section |
+| `assets/favicon.png` | The browser tab icon |
+| `assets/work/` | Site screenshots, kept for a future Work section |
+| `CNAME` | The custom domain for GitHub Pages |
